@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.bak
+*.kicad_prl
+*.lck
+*-backups/
+.DS_Store
+
+/visualization/visibility.png
+/visualization/confidence.png
