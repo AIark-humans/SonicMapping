@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MappingLibrary")(type "KiCad")(uri "${KIPRJMOD}/MappingLibrary.kicad_sym")(options "")(descr "Custom ultrasonic sensor symbol"))
+)
