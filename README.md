@@ -1,12 +1,12 @@
 # Ultrasonic Occupancy Mapping
 
-**TL;DR:** I built an Arduino Uno scanner that maps obstacles in 2D using an ultrasonic sensor and a servo. The 30 × 30 occupancy grid stores both occupancy and confidence in 900 bytes.
+**Summary:** I built an Arduino Uno scanner that maps obstacles in 2D using an ultrasonic sensor and a servo. The 30 × 30 occupancy grid stores both occupancy and confidence in 900 bytes.
 
 ![Assembled scanner](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/photos/scanner-assembly.jpg)
 
 ## Problem
 
-I wanted to map the space around a small rover using an inexpensive sensor and the limited SRAM on an Arduino Uno.
+I wanted to map the space around a small rover using an inexpensive sensor and the limited static random-access memory (SRAM) on an Arduino Uno.
 
 ## What I did
 
