@@ -1,37 +1,49 @@
-# Ultrasonic Occupancy Mapping
+# Embedded Ultrasonic Occupancy Mapping
 
-**Summary:** I built an Arduino Uno scanner that maps obstacles in 2D using an ultrasonic sensor and a servo. The 30 × 30 occupancy grid stores both occupancy and confidence in 900 bytes.
+## TL;DR
 
-![Assembled scanner](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/photos/scanner-assembly.jpg)
+I built an Arduino Uno R3 scanner that uses an HC-SR04 ultrasonic sensor to map nearby obstacles. Its 30 × 30 grid stores occupancy, visibility, and a confidence counter in 900 bytes (one byte per cell, not total static random-access memory).
+
+![Assembled ultrasonic scanner](hardware/photos/scanner-assembly.jpg)
 
 ## Problem
 
-I wanted to map the space around a small rover using an inexpensive sensor and the limited static random-access memory (SRAM) on an Arduino Uno.
+I wanted to map the space around a small rover using an inexpensive sensor and the limited memory of an Arduino Uno.
 
 ## What I did
 
-An SG90 servo sweeps an HC-SR04 sensor from 30° to 150°. The Uno updates cells within a 15° sector for each reading. I encode occupancy, visibility and a confidence counter in one byte per cell. A Python viewer displays the grid over serial.
+An SG90 servo sweeps the sensor from 30° to 150° in 1° steps. Each reading updates cells in a 15° sector. The firmware sends the grid over Universal Serial Bus (USB) serial to a Python viewer, which displays the visibility and confidence maps.
 
-![Circuit schematic](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/kicad/circuit-schematic.png)
-
-![Controller and breadboard](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/photos/controller-and-breadboard.jpg)
-
-![Capacitor wiring](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/photos/capacitor-wiring.jpg)
-
-[Hardware and wiring](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/README.md) · [Firmware](https://github.com/AIark-humans/SonicMapping/blob/main/firmware/ultraSonic/ultraSonic.ino) · [Live viewer](https://github.com/AIark-humans/SonicMapping/blob/main/visualization/README.md)
+[Hardware and wiring](hardware/README.md) · [Arduino firmware](firmware/ultraSonic/ultraSonic.ino) · [Live Python viewer](visualization/README.md)
 
 ## Results
 
-![Physical test arena](https://github.com/AIark-humans/SonicMapping/blob/main/results/photos/test-arena-cropped.jpg)
+I compared the recorded ultrasonic map with a reference grid traced from an overhead photograph of the test arena.
 
-![Occupancy map](https://github.com/AIark-humans/SonicMapping/blob/main/results/figures/visibility.webp)
-![Confidence map](https://github.com/AIark-humans/SonicMapping/blob/main/results/figures/confidence.webp)
+[![Photo-derived reference map, ultrasonic map, and cell-by-cell comparison](results/figures/ground-truth-comparison.png)](results/figures/ground-truth-comparison.png)
 
-| Sketch | Cell size | Grid dimensions | Range limit |
-| --- | ---: | ---: | ---: |
-| Main | 5 cm | 1.5 × 1.5 m | 150 cm |
-| Short-range variant | 2 cm | 0.6 × 0.6 m | 60 cm |
+| Occupied-cell metric | Result |
+| --- | ---: |
+| Precision | 32.5% |
+| Recall | 65.0% |
+| Intersection over union | 27.7% |
+| Cells compared | 716 |
 
-The prototype mapped obstacles in a physical arena. A photo-derived comparison covered 716 cells, with 32.5% occupied-cell precision and 65.0% recall under estimated alignment. The 900 bytes refer to grid storage, not total SRAM usage.
+Overall cell agreement was 90.5%, but this is dominated by free-space cells. The occupied-cell metrics are more informative for evaluating obstacle detection.
 
-[Demo video](https://github.com/AIark-humans/SonicMapping/blob/main/results/demo/mapping-demo.mp4) · [Test details](https://github.com/AIark-humans/SonicMapping/blob/main/results/README.md) · [Ground-truth results](results/README.md#photo-derived-ground-truth) · [Technical notes](TECHNICAL_NOTES.md)
+The comparison uses estimated image alignment from one trial. The photo labels visible obstacle footprints, while the ultrasonic grid records returns at sensor height, so the two measurements are not identical.
+
+<p align="center">
+  <a href="results/figures/visibility.webp"><img src="results/figures/visibility.webp" alt="Recorded visibility map showing unobserved, free, and occupied cells" width="46%"></a>
+  <a href="results/figures/confidence.webp"><img src="results/figures/confidence.webp" alt="Recorded confidence map showing measurement agreement by cell" width="46%"></a>
+</p>
+
+[Physical test and full comparison](results/README.md) · [Photo-derived reference CSV](results/ground-truth.csv) · [Technical notes](TECHNICAL_NOTES.md)
+
+## Repository
+
+- `firmware/` — main and short-range Arduino sketches
+- `hardware/` — wiring, KiCad schematic, printable mounts, and build photos
+- `visualization/` — Python serial viewer and dependencies
+- `results/` — arena photo, demonstration, recorded maps, reference grid, and comparison
+- [Technical notes](TECHNICAL_NOTES.md) — mapping logic, cell encoding, and implementation details
