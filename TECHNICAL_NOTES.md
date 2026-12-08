@@ -24,7 +24,7 @@ The recordings demonstrate the prototype in a physical obstacle arena. [Test set
   <a href="hardware/kicad/circuit-schematic.png"><img src="hardware/kicad/circuit-schematic.png" alt="KiCad schematic of the Arduino Uno, ultrasonic sensor, servo, and decoupling capacitors" width="50%"></a>
 </p>
 
-The ultrasonic module sits on a 3D-printed servo mount. The Uno handles echo timing, updates the grid, and sends each frame over USB serial. [Schematic source, pin assignments, build photos, and STL files](hardware/README.md)
+The ultrasonic module sits on a 3D-printed servo mount. The Uno handles echo timing, updates the grid, and sends each frame over Universal Serial Bus (USB) serial. [Schematic source, pin assignments, build photos, and stereolithography (STL) files](hardware/README.md)
 
 ## How the map updates
 
@@ -33,7 +33,7 @@ The ultrasonic module sits on a 3D-printed servo mount. The Uno handles echo tim
 3. Each cell uses one byte encoded as `100 × occupied + 10 × observed + count`. Agreement raises the counter to a maximum of nine. A conflicting reading lowers it, and a conflict at zero flips the occupancy state.
 4. The Uno sends the full grid at 115200 baud as comma-separated rows between `MAP_START` and `MAP_END`. The [Python viewer](visualization/live_feed.py) decodes that grid into the two plots above.
 
-The 900-byte figure covers the grid array. The firmware also uses SRAM for variables, serial buffers, and the stack.
+The 900-byte figure covers the grid array. The firmware also uses static random-access memory (SRAM) for variables, serial buffers, and the stack.
 
 ### Firmware configurations
 
