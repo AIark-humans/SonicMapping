@@ -1,6 +1,6 @@
 # Run the live viewer
 
-1. Open the [main mapping sketch](../firmware/ultraSonic/ultraSonic.ino) in Arduino IDE. Select **Arduino Uno**, install the **Servo** library if needed, and upload the sketch. See the [hardware guide](../hardware/README.md) for the wiring.
+1. Open the [main mapping sketch](../firmware/ultraSonic/ultraSonic.ino) in Arduino integrated development environment (IDE). Select **Arduino Uno**, install the **Servo** library if needed, and upload the sketch. See the [hardware guide](../hardware/README.md) for the wiring.
 2. Install the viewer dependencies from the repository root.
 
    ```sh
