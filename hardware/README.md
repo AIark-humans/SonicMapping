@@ -10,7 +10,7 @@ The HC-SR04 mounts to an SG90 servo over a 3D-printed base. An Arduino Uno R3 re
 | --- | --- |
 | HC-SR04 Trig | D10 |
 | HC-SR04 Echo | D11 |
-| SG90 PWM | D5 |
+| SG90 pulse-width modulation (PWM) | D5 |
 
 The schematic shows two 220 µF decoupling capacitors. Open the [KiCad project](kicad/CircuitDiagram.kicad_pro) and its [schematic](kicad/CircuitDiagram.kicad_sch) in KiCad 10. The [project symbol table](kicad/sym-lib-table) resolves the [custom HC-SR04 symbol](kicad/MappingLibrary.kicad_sym) from the same folder.
 
