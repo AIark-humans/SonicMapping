@@ -15,12 +15,12 @@ I built a scanner that turns ultrasonic range readings into a 2D occupancy map o
 
 The visibility map shows unobserved cells in green, observed free space in yellow, and occupied cells in red. The confidence view assigns zero to unobserved cells and scores observed cells from 1 to 10 based on measurement agreement.
 
-The recordings demonstrate the prototype in a physical obstacle arena. [Test setup and media](results/README.md)
+The recordings show the prototype in a physical obstacle arena. [Physical test, photo-derived reference, and cell-by-cell comparison](results/README.md), including the [reference grid CSV](results/ground-truth.csv).
 
 ## Hardware
 
 <p align="center">
-  <a href="hardware/photos/scanner-assembly.jpg"><img src="hardware/photos/scanner-assembly.jpg" alt="Assembled ultrasonic scanner with Arduino, breadboard, and printed servo mount" width="32%"></a>
+  <a href="hardware/photos/scanner-assembly.jpg"><img src="hardware/photos/scanner-assembly.jpg" alt="Assembled scanner with the mounted sensor, breadboard, and Arduino" width="32%"></a>
   <a href="hardware/kicad/circuit-schematic.png"><img src="hardware/kicad/circuit-schematic.png" alt="KiCad schematic of the Arduino Uno, ultrasonic sensor, servo, and decoupling capacitors" width="50%"></a>
 </p>
 
