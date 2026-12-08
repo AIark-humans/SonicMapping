@@ -1,47 +1,37 @@
-# Embedded Ultrasonic Occupancy Mapping
+# Ultrasonic Occupancy Mapping
 
-I built a scanner that turns ultrasonic range readings into a 2D occupancy map on an Arduino Uno R3. An SG90 servo sweeps the HC-SR04 sensor, and a Python viewer displays the map as it updates.
+**TL;DR:** I built an Arduino Uno scanner that maps obstacles in 2D using an ultrasonic sensor and a servo. The 30 × 30 occupancy grid stores both occupancy and confidence in 900 bytes.
 
-**30 × 30 cells · 900 bytes of grid storage · 5 cm cell size in the main sketch**
+![Assembled scanner](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/photos/scanner-assembly.jpg)
 
-[Demo video](results/demo/mapping-demo.mp4) · [Hardware and wiring](hardware/README.md) · [Run the live viewer](visualization/README.md)
+## Problem
 
-## Mapping results
+I wanted to map the space around a small rover using an inexpensive sensor and the limited SRAM on an Arduino Uno.
 
-<p align="center">
-  <a href="results/figures/visibility.webp"><img src="results/figures/visibility.webp" alt="Recorded occupancy grid showing free space, unobserved space, and obstacle returns" width="46%"></a>
-  <a href="results/figures/confidence.webp"><img src="results/figures/confidence.webp" alt="Recorded confidence grid showing measurement agreement across cells" width="46%"></a>
-</p>
+## What I did
 
-The visibility map shows unobserved cells in green, observed free space in yellow, and occupied cells in red. The confidence view assigns zero to unobserved cells and scores observed cells from 1 to 10 based on measurement agreement.
+An SG90 servo sweeps an HC-SR04 sensor from 30° to 150°. The Uno updates cells within a 15° sector for each reading. I encode occupancy, visibility and a confidence counter in one byte per cell. A Python viewer displays the grid over serial.
 
-The recordings demonstrate the prototype in a physical obstacle arena. [Test setup and media](results/README.md)
+![Circuit schematic](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/kicad/circuit-schematic.png)
 
-## Hardware
+![Controller and breadboard](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/photos/controller-and-breadboard.jpg)
 
-<p align="center">
-  <a href="hardware/photos/scanner-assembly.jpg"><img src="hardware/photos/scanner-assembly.jpg" alt="Assembled ultrasonic scanner with Arduino, breadboard, and printed servo mount" width="32%"></a>
-  <a href="hardware/kicad/circuit-schematic.png"><img src="hardware/kicad/circuit-schematic.png" alt="KiCad schematic of the Arduino Uno, ultrasonic sensor, servo, and decoupling capacitors" width="50%"></a>
-</p>
+![Capacitor wiring](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/photos/capacitor-wiring.jpg)
 
-The ultrasonic module sits on a 3D-printed servo mount. The Uno handles echo timing, updates the grid, and sends each frame over USB serial. [Schematic source, pin assignments, build photos, and STL files](hardware/README.md)
+[Hardware and wiring](https://github.com/AIark-humans/SonicMapping/blob/main/hardware/README.md) · [Firmware](https://github.com/AIark-humans/SonicMapping/blob/main/firmware/ultraSonic/ultraSonic.ino) · [Live viewer](https://github.com/AIark-humans/SonicMapping/blob/main/visualization/README.md)
 
-## How the map updates
+## Results
 
-1. The [Arduino sketch](firmware/ultraSonic/ultraSonic.ino) sweeps from 30° to 150° in 1° steps and measures the echo time after each movement.
-2. For each bearing, it updates cells in a 15° sector. Cells before an echo are marked free, and cells within half a cell width of the echo range are marked occupied. Cells behind the echo keep their previous state. If the sensor gets no usable echo, the firmware marks the sector free up to the configured range.
-3. Each cell uses one byte encoded as `100 × occupied + 10 × observed + count`. Agreement raises the counter to a maximum of nine. A conflicting reading lowers it, and a conflict at zero flips the occupancy state.
-4. The Uno sends the full grid at 115200 baud as comma-separated rows between `MAP_START` and `MAP_END`. The [Python viewer](visualization/live_feed.py) decodes that grid into the two plots above.
+![Physical test arena](https://github.com/AIark-humans/SonicMapping/blob/main/results/photos/test-arena-cropped.jpg)
 
-The 900-byte figure covers the grid array. The firmware also uses SRAM for variables, serial buffers, and the stack.
+![Occupancy map](https://github.com/AIark-humans/SonicMapping/blob/main/results/figures/visibility.webp)
+![Confidence map](https://github.com/AIark-humans/SonicMapping/blob/main/results/figures/confidence.webp)
 
-### Firmware configurations
-
-| Sketch | Cell size | Nominal grid dimensions | Range limit |
+| Sketch | Cell size | Grid dimensions | Range limit |
 | --- | ---: | ---: | ---: |
-| [Main](firmware/ultraSonic/ultraSonic.ino) | 5 cm | 1.5 × 1.5 m | 150 cm |
-| [Short-range variant](firmware/variants/ultraSonic_60cm/ultraSonic_60cm.ino) | 2 cm | 0.6 × 0.6 m | 60 cm |
+| Main | 5 cm | 1.5 × 1.5 m | 150 cm |
+| Short-range variant | 2 cm | 0.6 × 0.6 m | 60 cm |
 
-## Limits of the prototype
+The prototype mapped obstacles in a physical arena. The saved test is qualitative; I haven't measured mapping accuracy against a ground-truth grid. The 900 bytes refer to grid storage, not total SRAM usage.
 
-The scan angle and occlusion limit which cells the sensor can see. A surface that absorbs or deflects sound can leave a gap in the map or be marked free. The saved trial is qualitative. Measuring accuracy and repeatability would require a registered ground-truth grid. I built the stationary scanner as a step toward obstacle avoidance on a mobile rover.
+[Demo video](https://github.com/AIark-humans/SonicMapping/blob/main/results/demo/mapping-demo.mp4) · [Test details](https://github.com/AIark-humans/SonicMapping/blob/main/results/README.md) · [Technical notes](TECHNICAL_NOTES.md)
