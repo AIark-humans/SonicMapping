@@ -4,7 +4,9 @@
 
 I built an Arduino Uno R3 scanner that uses an HC-SR04 ultrasonic sensor to map nearby obstacles. Its 30 × 30 grid stores occupancy, visibility, and a confidence counter in 900 bytes (one byte per cell, not total static random-access memory).
 
-![Assembled ultrasonic scanner](hardware/photos/scanner-assembly.jpg)
+<p align="center">
+  <img src="hardware/photos/scanner-assembly.jpg" alt="Assembled ultrasonic scanner" width="640">
+</p>
 
 ## Problem
 
@@ -20,7 +22,9 @@ An SG90 servo sweeps the sensor from 30° to 150° in 1° steps. Each reading up
 
 I compared the recorded ultrasonic map with a reference grid traced from an overhead photograph of the test arena.
 
-[![Photo-derived reference map, ultrasonic map, and cell-by-cell comparison](results/figures/ground-truth-comparison.png)](results/figures/ground-truth-comparison.png)
+<p align="center">
+  <a href="results/figures/ground-truth-comparison.png"><img src="results/figures/ground-truth-comparison.png" alt="Photo-derived reference map, ultrasonic map, and cell-by-cell comparison" width="640"></a>
+</p>
 
 | Occupied-cell metric | Result |
 | --- | ---: |
@@ -34,8 +38,11 @@ Overall cell agreement was 90.5%, but this is dominated by free-space cells. The
 The comparison uses estimated image alignment from one trial. The photo labels visible obstacle footprints, while the ultrasonic grid records returns at sensor height, so the two measurements are not identical.
 
 <p align="center">
-  <a href="results/figures/visibility.webp"><img src="results/figures/visibility.webp" alt="Recorded visibility map showing unobserved, free, and occupied cells" width="46%"></a>
-  <a href="results/figures/confidence.webp"><img src="results/figures/confidence.webp" alt="Recorded confidence map showing measurement agreement by cell" width="46%"></a>
+  <a href="results/figures/visibility.webp"><img src="results/figures/visibility.webp" alt="Recorded visibility map showing unobserved, free, and occupied cells" width="640"></a>
+</p>
+
+<p align="center">
+  <a href="results/figures/confidence.webp"><img src="results/figures/confidence.webp" alt="Recorded confidence map showing measurement agreement by cell" width="640"></a>
 </p>
 
 [Physical test and full comparison](results/README.md) · [Photo-derived reference CSV](results/ground-truth.csv) · [Technical notes](TECHNICAL_NOTES.md)

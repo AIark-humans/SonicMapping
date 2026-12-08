@@ -5,7 +5,7 @@
 I ran the stationary scanner from the edge of an arena with scattered obstacles. The video shows the scanner, obstacle placement, and live occupancy display.
 
 <p align="center">
-  <a href="photos/test-arena-cropped.jpg"><img src="photos/test-arena-cropped.jpg" alt="Overhead view of the taped obstacle arena with the scanner at the near edge" width="475"></a>
+  <a href="photos/test-arena-cropped.jpg"><img src="photos/test-arena-cropped.jpg" alt="Overhead view of the taped obstacle arena with the scanner at the near edge" width="640"></a>
 </p>
 
 - [Scanner demonstration (MP4, 54 seconds)](demo/mapping-demo.mp4)
@@ -25,7 +25,9 @@ The reference contains 58 occupied, 813 free, and 29 unknown cells. The [referen
 
 ## Cell-by-cell comparison
 
-[![Photo-derived reference occupancy, ultrasonic occupancy, and cell-by-cell comparison](figures/ground-truth-comparison.png)](figures/ground-truth-comparison.png)
+<p align="center">
+  <a href="figures/ground-truth-comparison.png"><img src="figures/ground-truth-comparison.png" alt="Photo-derived reference occupancy, ultrasonic occupancy, and cell-by-cell comparison" width="640"></a>
+</p>
 
 | Cell comparison | Count |
 | --- | ---: |

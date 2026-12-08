@@ -9,8 +9,11 @@ I built a scanner that turns ultrasonic range readings into a 2D occupancy map o
 ## Mapping results
 
 <p align="center">
-  <a href="results/figures/visibility.webp"><img src="results/figures/visibility.webp" alt="Recorded occupancy grid showing free space, unobserved space, and obstacle returns" width="46%"></a>
-  <a href="results/figures/confidence.webp"><img src="results/figures/confidence.webp" alt="Recorded confidence grid showing measurement agreement across cells" width="46%"></a>
+  <a href="results/figures/visibility.webp"><img src="results/figures/visibility.webp" alt="Recorded occupancy grid showing free space, unobserved space, and obstacle returns" width="640"></a>
+</p>
+
+<p align="center">
+  <a href="results/figures/confidence.webp"><img src="results/figures/confidence.webp" alt="Recorded confidence grid showing measurement agreement across cells" width="640"></a>
 </p>
 
 The visibility map shows unobserved cells in green, observed free space in yellow, and occupied cells in red. The confidence view assigns zero to unobserved cells and scores observed cells from 1 to 10 based on measurement agreement.
@@ -20,8 +23,11 @@ The recordings show the prototype in a physical obstacle arena. [Physical test, 
 ## Hardware
 
 <p align="center">
-  <a href="hardware/photos/scanner-assembly.jpg"><img src="hardware/photos/scanner-assembly.jpg" alt="Assembled scanner with the mounted sensor, breadboard, and Arduino" width="32%"></a>
-  <a href="hardware/kicad/circuit-schematic.png"><img src="hardware/kicad/circuit-schematic.png" alt="KiCad schematic of the Arduino Uno, ultrasonic sensor, servo, and decoupling capacitors" width="50%"></a>
+  <a href="hardware/photos/scanner-assembly.jpg"><img src="hardware/photos/scanner-assembly.jpg" alt="Assembled scanner with the mounted sensor, breadboard, and Arduino" width="640"></a>
+</p>
+
+<p align="center">
+  <a href="hardware/kicad/circuit-schematic.png"><img src="hardware/kicad/circuit-schematic.png" alt="KiCad schematic of the Arduino Uno, ultrasonic sensor, servo, and decoupling capacitors" width="640"></a>
 </p>
 
 The ultrasonic module sits on a 3D-printed servo mount. The Uno handles echo timing, updates the grid, and sends each frame over Universal Serial Bus (USB) serial. [Schematic source, pin assignments, build photos, and stereolithography (STL) files](hardware/README.md)

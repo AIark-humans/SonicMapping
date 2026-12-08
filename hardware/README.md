@@ -4,7 +4,9 @@ The HC-SR04 mounts to an SG90 servo over a 3D-printed base. An Arduino Uno R3 re
 
 ## Schematic and pin assignments
 
-[![KiCad schematic for the ultrasonic scanner](kicad/circuit-schematic.png)](kicad/circuit-schematic.png)
+<p align="center">
+  <a href="kicad/circuit-schematic.png"><img src="kicad/circuit-schematic.png" alt="KiCad schematic for the ultrasonic scanner" width="640"></a>
+</p>
 
 | Signal | Arduino Uno pin |
 | --- | --- |
@@ -16,11 +18,29 @@ The schematic shows two 220 µF decoupling capacitors. Open the [KiCad project](
 
 ## Build photos
 
-| Scanner assembly | Controller and breadboard |
-| --- | --- |
-| <a href="photos/scanner-assembly.jpg"><img src="photos/scanner-assembly.jpg" alt="Assembled scanner with the mounted sensor, breadboard, and Arduino" width="280"></a> | <a href="photos/controller-and-breadboard.jpg"><img src="photos/controller-and-breadboard.jpg" alt="Arduino Uno and overall breadboard wiring" width="280"></a> |
-| **Capacitor wiring** | **Arduino pin connections** |
-| <a href="photos/capacitor-wiring.jpg"><img src="photos/capacitor-wiring.jpg" alt="Close-up of the capacitors and breadboard power connections" width="280"></a> | <a href="photos/controller-connections.jpg"><img src="photos/controller-connections.jpg" alt="Close-up of jumper wires at the Arduino headers" width="280"></a> |
+<p align="center">
+  <a href="photos/scanner-assembly.jpg"><img src="photos/scanner-assembly.jpg" alt="Assembled scanner with the mounted sensor, breadboard, and Arduino" width="640"></a>
+  <br>
+  <strong>Scanner assembly</strong>
+</p>
+
+<p align="center">
+  <a href="photos/controller-and-breadboard.jpg"><img src="photos/controller-and-breadboard.jpg" alt="Arduino Uno and overall breadboard wiring" width="640"></a>
+  <br>
+  <strong>Controller and breadboard</strong>
+</p>
+
+<p align="center">
+  <a href="photos/capacitor-wiring.jpg"><img src="photos/capacitor-wiring.jpg" alt="Close-up of the capacitors and breadboard power connections" width="640"></a>
+  <br>
+  <strong>Capacitor wiring</strong>
+</p>
+
+<p align="center">
+  <a href="photos/controller-connections.jpg"><img src="photos/controller-connections.jpg" alt="Close-up of jumper wires at the Arduino headers" width="640"></a>
+  <br>
+  <strong>Arduino pin connections</strong>
+</p>
 
 ## Printable mounts
 
