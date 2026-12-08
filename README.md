@@ -32,6 +32,6 @@ An SG90 servo sweeps an HC-SR04 sensor from 30° to 150°. The Uno updates cells
 | Main | 5 cm | 1.5 × 1.5 m | 150 cm |
 | Short-range variant | 2 cm | 0.6 × 0.6 m | 60 cm |
 
-The prototype mapped obstacles in a physical arena. The saved test is qualitative; I haven't measured mapping accuracy against a ground-truth grid. The 900 bytes refer to grid storage, not total SRAM usage.
+The prototype mapped obstacles in a physical arena. A photo-derived comparison covered 716 cells, with 32.5% occupied-cell precision and 65.0% recall under estimated alignment. The 900 bytes refer to grid storage, not total SRAM usage.
 
-[Demo video](https://github.com/AIark-humans/SonicMapping/blob/main/results/demo/mapping-demo.mp4) · [Test details](https://github.com/AIark-humans/SonicMapping/blob/main/results/README.md) · [Technical notes](TECHNICAL_NOTES.md)
+[Demo video](https://github.com/AIark-humans/SonicMapping/blob/main/results/demo/mapping-demo.mp4) · [Test details](https://github.com/AIark-humans/SonicMapping/blob/main/results/README.md) · [Ground-truth results](results/README.md#photo-derived-ground-truth) · [Technical notes](TECHNICAL_NOTES.md)
