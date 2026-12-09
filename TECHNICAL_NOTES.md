@@ -40,14 +40,3 @@ The ultrasonic module sits on a 3D-printed servo mount. The Uno handles echo tim
 4. The Uno sends the full grid at 115200 baud as comma-separated rows between `MAP_START` and `MAP_END`. The [Python viewer](visualization/live_feed.py) decodes that grid into the two plots above.
 
 The 900-byte figure covers the grid array. The firmware also uses static random-access memory (SRAM) for variables, serial buffers, and the stack.
-
-### Firmware configurations
-
-| Sketch | Cell size | Nominal grid dimensions | Range limit |
-| --- | ---: | ---: | ---: |
-| [Main](firmware/ultraSonic/ultraSonic.ino) | 5 cm | 1.5 × 1.5 m | 150 cm |
-| [Short-range variant](firmware/variants/ultraSonic_60cm/ultraSonic_60cm.ino) | 2 cm | 0.6 × 0.6 m | 60 cm |
-
-## Limits of the prototype
-
-The scan angle and occlusion limit which cells the sensor can see. A surface that absorbs or deflects sound can leave a gap in the map or be marked free. The photo-derived comparison uses estimated alignment for one trial. Measuring the arena would improve the photo alignment. Repeated scans would show how consistently the scanner maps the same obstacles. I built the stationary scanner as a step toward obstacle avoidance on a mobile rover.
