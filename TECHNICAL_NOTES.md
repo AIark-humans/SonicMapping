@@ -18,7 +18,7 @@ I built a scanner that turns ultrasonic range readings into a 2D occupancy map o
 
 The visibility map shows unobserved cells in green, observed free space in yellow, and occupied cells in red. The confidence view assigns zero to unobserved cells and scores observed cells from 1 to 10 based on measurement agreement.
 
-The recordings show the prototype in a physical obstacle arena. [Physical test, photo-derived reference, and cell-by-cell comparison](results/README.md), including the [reference grid CSV](results/ground-truth.csv).
+I compared the recorded map with obstacle footprints traced from an overhead photo of the test arena. [Test results](results/README.md) · [Reference grid (CSV)](results/ground-truth.csv)
 
 ## Hardware
 
@@ -50,4 +50,4 @@ The 900-byte figure covers the grid array. The firmware also uses static random-
 
 ## Limits of the prototype
 
-The scan angle and occlusion limit which cells the sensor can see. A surface that absorbs or deflects sound can leave a gap in the map or be marked free. The photo-derived comparison uses estimated alignment for one trial. Measured arena dimensions and repeated scans would support a physical accuracy and repeatability measurement. I built the stationary scanner as a step toward obstacle avoidance on a mobile rover.
+The scan angle and occlusion limit which cells the sensor can see. A surface that absorbs or deflects sound can leave a gap in the map or be marked free. The photo-derived comparison uses estimated alignment for one trial. Measuring the arena would improve the photo alignment. Repeated scans would show how consistently the scanner maps the same obstacles. I built the stationary scanner as a step toward obstacle avoidance on a mobile rover.

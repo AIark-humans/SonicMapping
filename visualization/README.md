@@ -1,13 +1,13 @@
 # Run the live viewer
 
-1. Open the [main mapping sketch](../firmware/ultraSonic/ultraSonic.ino) in Arduino integrated development environment (IDE). Select **Arduino Uno**, install the **Servo** library if needed, and upload the sketch. See the [hardware guide](../hardware/README.md) for the wiring.
+1. Open the [main mapping sketch](../firmware/ultraSonic/ultraSonic.ino) in the Arduino integrated development environment (IDE). Select **Arduino Uno**, install the **Servo** library if needed, and upload the sketch. See the [hardware guide](../hardware/README.md) for the wiring.
 2. Install the viewer dependencies from the repository root.
 
    ```sh
    python -m pip install -r visualization/requirements.txt
    ```
 
-3. Set the port in [live_feed.py](live_feed.py) to the port shown in Arduino IDE. The script ships with `COM3` selected. Close Arduino Serial Monitor to free the port.
+3. Set the port in [live_feed.py](live_feed.py) to the port shown in the Arduino IDE. The default is `COM3`. Close the Arduino Serial Monitor to free the port.
 4. Start the viewer from the repository root.
 
    ```sh

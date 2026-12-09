@@ -15,11 +15,11 @@ I ran the stationary scanner from the edge of an arena with scattered obstacles.
 
 In the overlay, red marks ultrasonic returns and cyan outlines trace the obstacle stacks. The alignment uses the tape, far wall, and scanner position to estimate scale and perspective.
 
-The maps record the prototype trial. The run settings for the saved plots were not recorded. The arena photo and demonstration came from the December 6, 2026 test uploads; the photo was cropped to the taped arena, and the video was converted to 720p H.264 for sharing.
+The saved plots come from this trial. Their run settings are unknown. The December 6, 2026 test uploads include the photo, cropped to the taped arena, and the demonstration video, converted to 720p H.264.
 
 ## Photo-derived reference map
 
-I registered the cropped arena photo to the 30 × 30 grid using the tape, far wall, and scanner position, assuming a square arena. I traced the visible obstacle footprints and the floor-wall boundary. A cell needed at least 95% photo coverage to receive a label. A footprint covering at least 20% of a covered cell marked it occupied, as did a cell crossing the far wall.
+I registered the cropped arena photo to the 30 × 30 grid using the tape, far wall, and scanner position, assuming a square arena. I traced the visible obstacle footprints and the floor-wall boundary. A cell needed at least 95% photo coverage to receive a label. Among labeled cells, I marked a cell occupied if an obstacle footprint covered at least 20% of it or if the cell crossed the far wall.
 
 The reference contains 58 occupied, 813 free, and 29 unknown cells. The [reference CSV](ground-truth.csv) follows firmware row order, starting with `y = 0` at the scanner. Values are `0` for unknown, `10` for free, and `110` for occupied.
 
@@ -45,8 +45,8 @@ The reference contains 58 occupied, 813 free, and 29 unknown cells. The [referen
 | Occupied-cell recall | 65.0% |
 | Occupied-cell intersection over union | 27.7% |
 
-The ultrasonic map overlapped four of the five obstacle stacks and marked all four cells of the center stack as free. Overall agreement is high partly because free cells make up most of the compared area; precision, recall, and intersection over union give a more useful view of obstacle detection.
+The scanner detected four of the five obstacle stacks. It missed all four cells of the center stack. Free cells accounted for 622 of the 648 agreements, which explains why overall agreement was much higher than occupied-cell precision.
 
 ## Interpretation and limits
 
-These scores describe one trial and use estimated photo-to-grid alignment. The photo labels visible obstacle footprints, while the ultrasonic grid records returns at sensor height. The comparison is therefore an initial reference-based evaluation, not a repeatability measurement or a claim of general mapping accuracy.
+These scores describe one trial and use estimated photo-to-grid alignment. The photo labels visible obstacle footprints, while the ultrasonic grid records returns at sensor height. Measuring repeatability would require additional scans.

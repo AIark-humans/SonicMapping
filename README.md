@@ -1,8 +1,6 @@
 # Embedded Ultrasonic Occupancy Mapping
 
-## TL;DR
-
-I built an Arduino Uno R3 scanner that uses an HC-SR04 ultrasonic sensor to map nearby obstacles. Its 30 × 30 grid stores occupancy, visibility, and a confidence counter in 900 bytes (one byte per cell, not total static random-access memory).
+I built an Arduino Uno R3 scanner that uses an HC-SR04 ultrasonic sensor to map nearby obstacles. The grid uses 900 bytes of memory. Each of its 30 × 30 cells uses one byte to store occupancy, visibility, and a confidence counter.
 
 <p align="center">
   <img src="hardware/photos/scanner-assembly.jpg" alt="Assembled ultrasonic scanner" width="640">
@@ -31,11 +29,10 @@ I compared the recorded ultrasonic map with a reference grid traced from an over
 | Precision | 32.5% |
 | Recall | 65.0% |
 | Intersection over union | 27.7% |
-| Cells compared | 716 |
 
-Overall cell agreement was 90.5%, but this is dominated by free-space cells. The occupied-cell metrics are more informative for evaluating obstacle detection.
+The two maps agreed on 90.5% of the 716 cells compared. Most of those cells were free. The scanner detected 26 of the 40 cells the photo labeled occupied. It also flagged 54 cells the photo labeled free.
 
-The comparison uses estimated image alignment from one trial. The photo labels visible obstacle footprints, while the ultrasonic grid records returns at sensor height, so the two measurements are not identical.
+These results describe one trial with estimated photo-to-grid alignment. The photo shows the obstacles’ footprints on the floor. The scanner measures echoes at sensor height.
 
 <p align="center">
   <a href="results/figures/visibility.webp"><img src="results/figures/visibility.webp" alt="Recorded visibility map showing unobserved, free, and occupied cells" width="640"></a>
@@ -45,12 +42,12 @@ The comparison uses estimated image alignment from one trial. The photo labels v
   <a href="results/figures/confidence.webp"><img src="results/figures/confidence.webp" alt="Recorded confidence map showing measurement agreement by cell" width="640"></a>
 </p>
 
-[Physical test and full comparison](results/README.md) · [Photo-derived reference CSV](results/ground-truth.csv) · [Technical notes](TECHNICAL_NOTES.md)
+[Physical test and full comparison](results/README.md) · [Reference grid (CSV)](results/ground-truth.csv)
 
 ## Repository
 
-- `firmware/` — main and short-range Arduino sketches
-- `hardware/` — wiring, KiCad schematic, printable mounts, and build photos
-- `visualization/` — Python serial viewer and dependencies
-- `results/` — arena photo, demonstration, recorded maps, reference grid, and comparison
+- [Firmware](firmware/) — main and short-range Arduino sketches
+- [Hardware](hardware/) — wiring, KiCad schematic, printable mounts, and build photos
+- [Visualization](visualization/) — Python serial viewer and dependencies
+- [Results](results/) — arena photo, demonstration, recorded maps, reference grid, and comparison
 - [Technical notes](TECHNICAL_NOTES.md) — mapping logic, cell encoding, and implementation details
