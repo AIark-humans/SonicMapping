@@ -21,7 +21,7 @@ An SG90 servo sweeps the sensor from 30° to 150° in 1° steps. Each reading up
 I compared the recorded ultrasonic map with a reference grid traced from an overhead photograph of the test arena.
 
 <p align="center">
-  <a href="results/figures/ground-truth-comparison.png"><img src="results/figures/ground-truth-comparison.png" alt="Photo-derived reference map, ultrasonic map, and cell-by-cell comparison" width="640"></a>
+  <a href="results/figures/ground-truth-comparison.png"><img src="results/figures/ground-truth-comparison.png" alt="Cell-by-cell comparison of the ultrasonic map and photo-derived reference" width="640"></a>
 </p>
 
 | Occupied-cell metric | Result |

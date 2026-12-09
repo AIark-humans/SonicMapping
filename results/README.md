@@ -26,7 +26,7 @@ The reference contains 58 occupied, 813 free, and 29 unknown cells. The [referen
 ## Cell-by-cell comparison
 
 <p align="center">
-  <a href="figures/ground-truth-comparison.png"><img src="figures/ground-truth-comparison.png" alt="Photo-derived reference occupancy, ultrasonic occupancy, and cell-by-cell comparison" width="640"></a>
+  <a href="figures/ground-truth-comparison.png"><img src="figures/ground-truth-comparison.png" alt="Cell-by-cell comparison of the ultrasonic map and photo-derived reference" width="640"></a>
 </p>
 
 | Cell comparison | Count |
