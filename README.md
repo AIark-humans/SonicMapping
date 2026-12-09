@@ -44,6 +44,14 @@ These results describe one trial with estimated photo-to-grid alignment. The pho
 
 [Physical test and full comparison](results/README.md) · [Reference grid (CSV)](results/ground-truth.csv)
 
+## Sensor limitations
+
+- The ultrasonic beam width limits angular resolution.
+- Soft or angled surfaces may absorb or deflect sound, resulting in missed detections.
+- Obstacles can block echoes from objects behind them.
+- Small or thin objects may produce weak or undetectable echoes.
+- Detection reliability decreases at longer distances.
+
 ## Repository
 
 - [Firmware](firmware/) — main and short-range Arduino sketches
