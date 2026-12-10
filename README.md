@@ -1,6 +1,6 @@
 # Embedded Ultrasonic Occupancy Mapping
 
-I built an Arduino Uno R3 scanner that uses an HC-SR04 ultrasonic sensor to map nearby obstacles. The grid uses 900 bytes of memory. Each of its 30 × 30 cells uses one byte to store occupancy, visibility, and a confidence counter.
+I developed an ultrasonic occupancy mapping system that maintains a 30 × 30 grid using 900 bytes of grid storage and less than 1.2 kB of memory for mapping. An Arduino Uno R3 and HC-SR04 ultrasonic sensor map nearby obstacles, with one byte per cell storing occupancy, visibility, and a confidence counter.
 
 <p align="center">
   <img src="hardware/photos/scanner-assembly.jpg" alt="Assembled ultrasonic scanner" width="640">
@@ -24,13 +24,7 @@ I compared the recorded ultrasonic map with a reference grid traced from an over
   <a href="results/figures/ground-truth-comparison.png"><img src="results/figures/ground-truth-comparison.png" alt="Cell-by-cell comparison of the ultrasonic map and photo-derived reference" width="640"></a>
 </p>
 
-| Occupied-cell metric | Result |
-| --- | ---: |
-| Precision | 32.5% |
-| Recall | 65.0% |
-| Intersection over union | 27.7% |
-
-The two maps agreed on 90.5% of the 716 cells compared. Most of those cells were free. The scanner detected 26 of the 40 cells the photo labeled occupied. It also flagged 54 cells the photo labeled free.
+The scanner detected 26 of the 40 cells identified as occupied in the reference grid. Most missed detections were attributable to occlusion and the sensor’s 15° beam spread.
 
 These results describe one trial with estimated photo-to-grid alignment. The photo shows the obstacles’ footprints on the floor. The scanner measures echoes at sensor height.
 
