@@ -3,7 +3,7 @@
 I developed an ultrasonic occupancy mapping system that maintains a 30 × 30 grid using 900 bytes of grid storage and less than 1.2 kB of memory for mapping. An Arduino Uno R3 and HC-SR04 ultrasonic sensor map nearby obstacles, with one byte per cell storing occupancy, visibility, and a confidence counter.
 
 <p align="center">
-  <img src="hardware/photos/scanner-assembly.jpg" alt="Assembled ultrasonic scanner" width="640">
+  <a href="results/figures/visibility.webp"><img src="results/figures/visibility.webp" alt="Recorded visibility map showing unobserved, free, and occupied cells" width="640"></a>
 </p>
 
 ## Problem
@@ -13,6 +13,10 @@ I wanted to map the space around a small rover using an inexpensive sensor and t
 ## What I did
 
 An SG90 servo sweeps the sensor from 30° to 150° in 1° steps. Each reading updates cells in a 15° sector. The firmware sends the grid over Universal Serial Bus (USB) serial to a Python viewer, which displays the visibility and confidence maps.
+
+<p align="center">
+  <img src="hardware/photos/scanner-assembly.jpg" alt="Assembled ultrasonic scanner" width="640">
+</p>
 
 [Hardware and wiring](hardware/README.md) · [Arduino firmware](firmware/ultraSonic/ultraSonic.ino) · [Live Python viewer](visualization/README.md)
 
@@ -27,10 +31,6 @@ I compared the recorded ultrasonic map with a reference grid traced from an over
 The scanner detected 26 of the 40 cells identified as occupied in the reference grid. Most missed detections were attributable to occlusion and the sensor’s 15° beam spread.
 
 These results describe one trial with estimated photo-to-grid alignment. The photo shows the obstacles’ footprints on the floor. The scanner measures echoes at sensor height.
-
-<p align="center">
-  <a href="results/figures/visibility.webp"><img src="results/figures/visibility.webp" alt="Recorded visibility map showing unobserved, free, and occupied cells" width="640"></a>
-</p>
 
 <p align="center">
   <a href="results/figures/confidence.webp"><img src="results/figures/confidence.webp" alt="Recorded confidence map showing measurement agreement by cell" width="640"></a>
