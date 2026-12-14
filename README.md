@@ -20,6 +20,22 @@ An SG90 servo sweeps the sensor from 30° to 150° in 1° steps. Each reading up
 
 [Hardware and wiring](hardware/README.md) · [Arduino firmware](firmware/ultraSonic/ultraSonic.ino) · [Live Python viewer](visualization/README.md)
 
+## PCB extension
+
+I designed a 60 × 61 mm Arduino Nano carrier board to replace the breadboard wiring with a more compact and reliable assembly.
+
+- **Arduino Nano:** I chose the Nano for its smaller footprint and compatibility with the existing Arduino Uno code.
+- **Two-layer PCB:** I used two copper layers to simplify signal routing and reduce the board's footprint.
+- **External buck-boost regulator:** I used an external regulator to maintain a stable 5 V supply as the battery voltage fluctuates.
+- **Dedicated sensor and servo connectors:** I added connectors for the HC-SR04 and SG90 to simplify assembly and component replacement.
+- **Pin assignments:** I retained D10 for trigger, D11 for echo, and D5 for servo control so the existing mapping software could run without modification.
+
+The board is currently at revision 1.0. The arena results below were recorded using the original Arduino Uno breadboard prototype.
+
+[PCB wiring and parts](hardware/README.md#nano-carrier-board) ·\
+[Schematic PDF](hardware/kicad/UltraSonicMappingPCB/schematic.pdf) ·\
+[Board preview](hardware/kicad/UltraSonicMappingPCB/pcb-top.png)
+
 ## Results
 
 I compared the recorded ultrasonic map with a reference grid traced from an overhead photograph of the test arena.

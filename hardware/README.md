@@ -46,3 +46,25 @@ The schematic shows two 220 µF decoupling capacitors. Open the [KiCad project](
 
 - [HC-SR04 mount for the SG90](cad/HC-SR04_SG90_Mount.stl)
 - [Extended SG90 base](cad/SG90_Mount_Extended_Base.stl)
+
+## Nano carrier board
+
+The rev 1.0 draft is a 60 × 61 mm, two-layer carrier. Open the
+[project](kicad/UltraSonicMappingPCB/UltraSonicMappingPCB.kicad_pro) in KiCad 10. Use the
+[schematic PDF](kicad/UltraSonicMappingPCB/schematic.pdf) to trace connections and the
+[top-side board preview](kicad/UltraSonicMappingPCB/pcb-top.png) to locate the connectors.
+
+| Reference | Connection | Pin assignments |
+| --- | --- | --- |
+| J1 | HC-SR04 sensor | 1 = 5 V, 2 = TRIG (D10), 3 = ECHO (D11), 4 = GND |
+| M1 | SG90 servo | 1 = PWM (D5), 2 = 5 V, 3 = GND |
+| J2 | External 5 V buck-boost regulator | 1 = VIN, 2 = GND, 3 = VOUT (5 V) |
+| J3 | Four-AA battery holder | 1 = battery negative, 2 = battery positive |
+| SW1 | External power switch | 1 = battery positive, 2 = input to D1 |
+| JP1 | Nano supply jumper | 1 = regulated 5 V, 2 = Nano 5 V |
+
+Fit the Arduino Nano v3.x module at A1 with its USB connector aligned with the outline marked `USB`. For battery operation, close JP1 with a 2.54 mm shunt to connect the regulated supply to the Nano. For USB-only programming, open JP1 and disconnect peripherals that would otherwise be unpowered.
+
+D3 indicates power on the regulated 5 V rail. The D2 scan LED is wired to D7 and requires firmware control.
+
+KiCad 10.0.8 reports library warnings for the schematic's cached `PWR_FLAG` and `+5V` symbols.
