@@ -32,9 +32,15 @@ I designed a 60 × 61 mm Arduino Nano carrier board to replace the breadboard wi
 
 The board is currently at revision 1.0. The arena results below were recorded using the original Arduino Uno breadboard prototype.
 
-[PCB wiring and parts](hardware/README.md#nano-carrier-board) ·\
-[Schematic PDF](hardware/kicad/UltraSonicMappingPCB/schematic.pdf) ·\
-[Board preview](hardware/kicad/UltraSonicMappingPCB/pcb-top.png)
+### Schematic
+
+![Schematic for the Arduino Nano carrier board](hardware/kicad/UltraSonicMappingPCB/schematic.png)
+
+### Board preview
+
+<p align="center">
+  <img src="hardware/kicad/UltraSonicMappingPCB/pcb-top.png" alt="Top-side preview of the Arduino Nano carrier board" width="560">
+</p>
 
 ## Results
 
